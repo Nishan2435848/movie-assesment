@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Vault</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <h1>🎬 MovieVault</h1>
+            <nav>
+                <a href="index.php" class="active">Browse</a>
+                {% if session.username %}
+                    <a href="create.php">+ Add Movie</a>
+                    <a href="logout.php" class="logout-btn">Logout</a>
+                {% else %}
+                    <a href="login.php">Login</a>
+                {% endif %}
+            </nav>
+            {% if session.username %}
+            <div class="user-profile">
+                <span>👤 {{ session.username }}</span>
+            </div>
+            {% endif %}
+        </aside>
+        
+        <!-- MAIN CONTENT AREA -->
+        <main class="content">

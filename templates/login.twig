@@ -1,0 +1,20 @@
+{% include 'header.twig' %}
+<div class="auth-box">
+    <h2>System Login</h2>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    
+    <form method="POST">
+        <input type="hidden" name="csrf" value="{{ session.csrf }}">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        
+        <div class="captcha-box">
+            Security Check: Type the word <strong>{{ captcha_word }}</strong>
+        </div>
+        <input type="text" name="captcha" placeholder="Enter Color" required autocomplete="off">
+        
+        <button type="submit">Login</button>
+    </form>
+</div>
+{% include 'footer.twig' %}
+{# captcha #}

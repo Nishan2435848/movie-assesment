@@ -1,0 +1,80 @@
+{% include 'header.twig' %}
+
+<div class="top-bar">
+    <h2>Movies</h2>
+    <form method="GET" action="index.php" class="filter-form">
+        <input type="text" id="live-search" name="title" value="{{ search.title }}" placeholder="Live Search Title...">
+        <input type="text" name="director" value="{{ search.director }}" placeholder="Director">
+        <select name="genre">
+            <option value="">Genre</option>
+            {% for g in genres %}
+                <option value="{{ g }}" {% if search.genre == g %}selected{% endif %}>{{ g }}</option>
+            {% endfor %}
+        </select>
+        <input type="number" name="year" value="{{ search.year }}" placeholder="Year">
+        <button type="submit">Filter</button>
+    </form>
+</div>
+
+<div id="movie-grid" class="grid">
+    {% for m in movies %}
+    <div class="card" 
+         data-title="{{ m.title }}" 
+         data-director="{{ m.director }}" 
+         data-genre="{{ m.genre }}"
+         data-year="{{ m.release_year }}"
+         data-rating="{{ m.rating }}"
+         data-desc="{{ m.description|default('No description available.') }}"
+         data-cover="{% if m.cover %}uploads/{{ m.cover }}{% endif %}">
+        
+        <div class="card-img">
+            {% if m.cover %}
+                <img src="uploads/{{ m.cover }}" alt="cover">
+            {% else %}
+                <div class="no-img">🎞️</div>
+            {% endif %}
+        </div>
+        <div class="card-info">
+            <h3>{{ m.title }}</h3>
+            <p>{{ m.director }}</p>
+            <div class="badges">
+                <span>{{ m.genre }}</span>
+                <span>⭐{{ m.rating }}/10</span>
+            </div>
+            
+            {% if session.user_id == m.user_id %}
+                <div class="actions">
+                    <a href="edit.php?id={{ m.id }}">Edit</a>
+                    <a href="delete.php?id={{ m.id }}&csrf={{ session.csrf }}" onclick="return confirm('Delete?')" class="del">Delete</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    {% else %}
+    <p style="color:#aaa;">No movies found.</p>
+    {% endfor %}
+</div>
+
+<!-- MODAL POPUP -->
+<div id="movie-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-body">
+            <div class="modal-left">
+                <img id="modal-cover" src="" alt="Cover">
+            </div>
+            <div class="modal-right">
+                <h2 id="modal-title"></h2>
+                <p id="modal-director" class="modal-dir"></p>
+                <div class="badges">
+                    <span id="modal-genre"></span>
+                    <span id="modal-year"></span>
+                    <span id="modal-rating"></span>
+                </div>
+                <p id="modal-desc" class="modal-desc"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'footer.twig' %}

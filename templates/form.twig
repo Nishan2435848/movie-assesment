@@ -1,0 +1,57 @@
+{% include 'header.twig' %}
+<div class="form-container">
+    <h2>{% if movie %}Edit Movie{% else %}Add New Movie{% endif %}</h2>
+    
+    <form method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="csrf" value="{{ session.csrf }}">
+        
+        <div class="input-group">
+            <label>Movie Title</label>
+            <input type="text" name="title" placeholder="e.g. Inception" value="{{ movie.title|default('') }}" required>
+        </div>
+        
+        <div class="input-group">
+            <label>Director</label>
+            <input type="text" name="director" placeholder="e.g. Christopher Nolan" value="{{ movie.director|default('') }}" required>
+        </div>
+        
+        <div class="form-row">
+            <div class="input-group">
+                <label>Genre</label>
+                <input type="text" name="genre" placeholder="e.g. Sci-Fi" value="{{ movie.genre|default('') }}" required>
+            </div>
+            <div class="input-group">
+                <label>Release Year</label>
+                <input type="number" name="release_year" placeholder="e.g. 2010" value="{{ movie.release_year|default('') }}" required>
+            </div>
+            <div class="input-group">
+                <label>Rating (1-10)</label>
+                <input type="number" name="rating" min="1" max="10" placeholder="e.g. 9" value="{{ movie.rating|default('') }}" required>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Description</label>
+            <textarea name="description" rows="5" placeholder="Write a brief summary of the movie...">{{ movie.description|default('') }}</textarea>
+        </div>
+
+        <div class="upload-group">
+            <label>Cover Image (JPG/PNG, max 2MB)</label>
+            <div class="file-input-wrapper">
+                <input type="file" name="cover" accept="image/*">
+            </div>
+            {% if movie.cover %}
+                <div class="current-cover">
+                    <p>Current Cover:</p>
+                    <img src="uploads/{{ movie.cover }}" class="preview-img">
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Save Movie</button>
+            <a href="index.php" class="btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>
+{% include 'footer.twig' %}

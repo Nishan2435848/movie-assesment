@@ -28,3 +28,4 @@ echo $twig->render('index.twig', [
     'genres' => $genres,
     'search' => compact('title', 'director', 'genre', 'year')
 ]);
+// cleanup

@@ -22,3 +22,4 @@ if (isset($_POST['username'])) {
     }
 }
 echo $twig->render('login.twig', ['error' => $error, 'captcha_word' => generate_captcha()]);
+// session check
